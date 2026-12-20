@@ -1,0 +1,20 @@
+{
+  "info": {
+    "name": "Assignment 1 - Movies API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    { "name": "GET /", "request": { "method": "GET", "url": "http://localhost:3000/" } },
+    { "name": "GET /api/movies", "request": { "method": "GET", "url": "http://localhost:3000/api/movies" } },
+    { "name": "GET /api/movies?genre=sci-fi", "request": { "method": "GET", "url": "http://localhost:3000/api/movies?genre=sci-fi" } },
+    { "name": "GET /api/movies/:id", "request": { "method": "GET", "url": "http://localhost:3000/api/movies/22222222-2222-4222-8222-222222222201" } },
+    { "name": "POST /api/movies", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Dune\",\"genre\":\"sci-fi\",\"year\":2021,\"rating\":8.0}" }, "url": "http://localhost:3000/api/movies" } },
+    { "name": "PUT /api/movies/:id", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"title\":\"Inception\",\"genre\":\"sci-fi\",\"year\":2010,\"rating\":9.0}" }, "url": "http://localhost:3000/api/movies/22222222-2222-4222-8222-222222222201" } },
+    { "name": "PATCH /api/movies/:id", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"rating\":9.1}" }, "url": "http://localhost:3000/api/movies/22222222-2222-4222-8222-222222222201" } },
+    { "name": "DELETE /api/movies/:id", "request": { "method": "DELETE", "url": "http://localhost:3000/api/movies/22222222-2222-4222-8222-222222222201" } },
+    { "name": "Error - Invalid JSON (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{bad json" }, "url": "http://localhost:3000/api/movies" } },
+    { "name": "Error - Validation (400)", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"rating\":99}" }, "url": "http://localhost:3000/api/movies" } },
+    { "name": "Error - Not Found (404)", "request": { "method": "GET", "url": "http://localhost:3000/api/movies/00000000-0000-0000-0000-000000000000" } },
+    { "name": "Error - Method Not Allowed (405)", "request": { "method": "DELETE", "url": "http://localhost:3000/api/movies" } }
+  ]
+}
