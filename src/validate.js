@@ -1,52 +1,54 @@
-const ALLOWED_STATUSES = new Set(["todo", "in-progress", "done"]);
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const CURRENT_YEAR = new Date().getFullYear();
 
-function isValidCalendarDate(value) {
-  if (typeof value !== "string" || !DATE_RE.test(value)) return false;
-  const [y, m, d] = value.split("-").map(Number);
-  const dt = new Date(Date.UTC(y, m - 1, d));
-  return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
-}
-
-export function validateTask(payload, { partial = false } = {}) {
+export function validateMovie(payload, { partial = false } = {}) {
   const errors = [];
   const clean = {};
 
   const hasTitle = Object.prototype.hasOwnProperty.call(payload, "title");
-  const hasDesc = Object.prototype.hasOwnProperty.call(payload, "description");
-  const hasStatus = Object.prototype.hasOwnProperty.call(payload, "status");
-  const hasDueDate = Object.prototype.hasOwnProperty.call(payload, "dueDate");
+  const hasGenre = Object.prototype.hasOwnProperty.call(payload, "genre");
+  const hasYear = Object.prototype.hasOwnProperty.call(payload, "year");
+  const hasRating = Object.prototype.hasOwnProperty.call(payload, "rating");
 
   if (!partial || hasTitle) {
-    if (typeof payload.title !== "string" || payload.title.trim().length < 1 || payload.title.trim().length > 100) {
-      errors.push("title is required and must be a string of 1-100 chars");
+    if (typeof payload.title !== "string" || payload.title.trim().length === 0) {
+      errors.push("title is required and must be a non-empty string");
     } else {
       clean.title = payload.title.trim();
     }
   }
 
-  if (!partial || hasDesc) {
-    if (!(payload.description === undefined && partial)) {
-      if (typeof payload.description !== "string") errors.push("description must be a string");
-      else clean.description = payload.description;
-    }
-  } else {
-    clean.description = "";
-  }
-
-  if (!partial || hasStatus) {
-    if (typeof payload.status !== "string" || !ALLOWED_STATUSES.has(payload.status)) {
-      errors.push("status must be one of: todo, in-progress, done");
+  if (!partial || hasGenre) {
+    if (typeof payload.genre !== "string" || payload.genre.trim().length === 0) {
+      errors.push("genre is required and must be a non-empty string");
     } else {
-      clean.status = payload.status;
+      clean.genre = payload.genre.trim();
     }
   }
 
-  if (!partial || hasDueDate) {
-    if (!isValidCalendarDate(payload.dueDate)) {
-      errors.push("dueDate must be a valid date in YYYY-MM-DD format");
+  if (!partial || hasYear) {
+    if (
+      typeof payload.year !== "number" ||
+      !Number.isInteger(payload.year) ||
+      payload.year < 1888 ||
+      payload.year > CURRENT_YEAR
+    ) {
+      errors.push(`year must be an integer between 1888 and ${CURRENT_YEAR}`);
     } else {
-      clean.dueDate = payload.dueDate;
+      clean.year = payload.year;
+    }
+  }
+
+  if (!partial || hasRating) {
+    if (
+      typeof payload.rating !== "number" ||
+      Number.isNaN(payload.rating) ||
+      !Number.isFinite(payload.rating) ||
+      payload.rating < 0 ||
+      payload.rating > 10
+    ) {
+      errors.push("rating must be a number between 0 and 10");
+    } else {
+      clean.rating = payload.rating;
     }
   }
 

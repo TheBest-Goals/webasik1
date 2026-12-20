@@ -1,11 +1,11 @@
 import {
-  createTask,
-  deleteTask,
+  createMovie,
+  deleteMovie,
   getInfo,
-  getTaskById,
-  listTasks,
-  patchTask,
-  replaceTask,
+  getMovieById,
+  listMovies,
+  patchMovie,
+  replaceMovie,
 } from "./handlers.js";
 import { parseUrl, sendJson } from "./utils.js";
 
@@ -28,19 +28,19 @@ export async function route(req, res) {
     return methodNotAllowed(res, ["GET"]);
   }
 
-  if (pathname === "/api/tasks") {
-    if (method === "GET") return listTasks(req, res, parsed);
-    if (method === "POST") return createTask(req, res, parsed);
+  if (pathname === "/api/movies") {
+    if (method === "GET") return listMovies(req, res, parsed);
+    if (method === "POST") return createMovie(req, res, parsed);
     return methodNotAllowed(res, ["GET", "POST"]);
   }
 
-  const match = pathname.match(/^\/api\/tasks\/([^/]+)$/);
+  const match = pathname.match(/^\/api\/movies\/([^/]+)$/);
   if (match) {
     const id = decodeURIComponent(match[1]);
-    if (method === "GET") return getTaskById(req, res, { id, ...parsed });
-    if (method === "PUT") return replaceTask(req, res, { id, ...parsed });
-    if (method === "PATCH") return patchTask(req, res, { id, ...parsed });
-    if (method === "DELETE") return deleteTask(req, res, { id, ...parsed });
+    if (method === "GET") return getMovieById(req, res, { id, ...parsed });
+    if (method === "PUT") return replaceMovie(req, res, { id, ...parsed });
+    if (method === "PATCH") return patchMovie(req, res, { id, ...parsed });
+    if (method === "DELETE") return deleteMovie(req, res, { id, ...parsed });
     return methodNotAllowed(res, ["GET", "PUT", "PATCH", "DELETE"]);
   }
 

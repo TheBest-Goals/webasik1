@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const DATA_DIR = path.resolve("data");
-const FILE_PATH = path.join(DATA_DIR, "tasks.json");
+const FILE_PATH = path.join(DATA_DIR, "movies.json");
 
 export async function readAll() {
   try {

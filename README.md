@@ -28,4 +28,3 @@ npm run dev
 ## AI Usage Statement
 
 AI tools (Gemini) were used for scaffolding modules, debugging PowerShell/ESM setup, and drafting documentation and test requests; all code was reviewed and tested locally.
-````[cite: 2, 4, 6]
